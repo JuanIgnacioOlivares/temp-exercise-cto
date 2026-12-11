@@ -73,7 +73,7 @@ sequenceDiagram
     PROV-->>MON: Sí, mismo hash y mismo bloque
     MON->>DEP: Depósito detectado (red, hash, índice, monto en unidad mínima)
     Note over DEP: Se guarda en camino: la app lo muestra,<br/>pero no suma al disponible. El ledger todavía no anota nada.<br/>Mientras tanto corre el KYT del origen y se evalúa acumulado 1h por usuario
-    loop Hasta finalidad/confirmaciones (Polygon: milestone; Tron: 19; Arbitrum: finalized; BTC: 4/6; ETH: 12/finalized según acumulado 1h)
+    loop Hasta finalidad/confirmaciones (Polygon: milestone, Tron: 19, Arbitrum: finalized, BTC: 4/6, ETH: 12/finalized según acumulado 1h)
         MON->>RED: ¿Alcanzó confirmaciones/finalidad?
     end
     alt Confirmado y KYT limpio
@@ -84,7 +84,7 @@ sequenceDiagram
         Note over DEP: No se acredita, no se devuelve y NO se barre a hot/warm:<br/>activo:custodia:red:depositos (o :cuarentena) → control:retenido_aml y se abre caso
     else Un reorg sacó la transacción
         MON->>DEP: Ya no está en la cadena
-        Note over DEP: Se descarta; el ledger nunca lo vio
+        Note over DEP: Se descarta, el ledger nunca lo vio
     end
 ```
 
@@ -237,7 +237,7 @@ sequenceDiagram
     participant APP as App
     OPS->>LED: Revertir la transacción T (Idempotency-Key = reversa de T)
     LED->>LED: Lee T y arma el asiento inverso
-    Note over LED: Transacción nueva con revierte_id = T en período abierto<br/>mismas cuentas y monedas, debe y haber invertidos<br/>fecha_registro = hoy; fecha_efecto informativa (no reescribe cierres cerrados)
+    Note over LED: Transacción nueva con revierte_id = T en período abierto<br/>mismas cuentas y monedas, debe y haber invertidos<br/>fecha_registro = hoy, fecha_efecto informativa (no reescribe cierres cerrados)
     opt Ajuste manual (no devolución automática)
         LED->>OPS: Requiere aprobación de segunda persona
         OPS-->>LED: Aprobado
@@ -361,9 +361,9 @@ sequenceDiagram
     alt El saldo alcanzaba
         LED-->>DEP: Revertido
     else No alcanza el saldo
-        LED-->>DEP: Debitado hasta cero; faltante a activo:por_cobrar
+        LED-->>DEP: Debitado hasta cero, faltante a activo:por_cobrar
         DEP->>CTL: Bloquear retiros del usuario
-        DEP->>OPS: Caso: compensa con depósitos futuros; incobrable a gasto:perdidas con doble aprobación
+        DEP->>OPS: Caso: compensa con depósitos futuros. Incobrable a gasto:perdidas con doble aprobación
     end
 ```
 
