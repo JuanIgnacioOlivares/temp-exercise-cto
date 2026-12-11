@@ -682,5 +682,5 @@ Ejercicio conceptual para ordenar prioridades y dimensionar esfuerzo, no un pres
 4. El monitor on-chain actual acredita llamando directo a la API del monolito.
 5. El monolito actual firma retiros on-chain usando AWS KMS y transmite al nodo.
 6. Las reglas AML actuales corren una vez al día sobre la réplica de lectura de Postgres.
-7. Los costos de proveedores del OP1 son rangos públicos de referencia sujetos a cotización formal. Los FTE por iniciativa indican asignación pico sobre la organización objetivo de 46 personas.
+7. Los costos de proveedores del ejercicio de priorización son rangos públicos de referencia sujetos a cotización formal. Los FTE por iniciativa indican asignación pico sobre la organización objetivo de 46 personas.
 8. Pampa ya tiene una cuenta root de emergencia (break-glass) de AWS, con MFA físico en manos de CEO y CTO y separada de los accesos operativos de los ingenieros. La respuesta al SEV1 (2.4) la usa para deshabilitar las claves KMS y revocar roles IAM.
