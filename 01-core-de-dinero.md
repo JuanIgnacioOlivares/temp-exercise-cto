@@ -198,10 +198,10 @@ El usuario dispone de un depósito solo tras la verificación: en fiat, la confi
 | Fiat | verificado y acreditado | La consulta al PSP confirma el aviso | Saldo disponible | `activo:psp` a `users:{usuario}:{moneda}`, confirmado. Sin referencia de usuario: `control:sin_asignar` |
 | Fiat | conciliado | Cruce contra el extracto bancario o el reporte del PSP | Sin cambios | Nada |
 | On-chain | detectado | El monitor ve la transacción, validada por el segundo proveedor RPC | Nada todavía | Nada |
-| On-chain | pendiente | Entra en un bloque | Depósito en camino, no disponible | Nada. Vive en Depósitos |
-| On-chain | retenido | Llegó a las confirmaciones pero el KYT de origen dio alerta | Depósito retenido en revisión | `activo:custodia:{red}:depositos` (o `:cuarentena`) a `control:retenido_aml`: cuadra con la cadena, pero no acredita al usuario y **nunca se barre a hot o warm** |
+| On-chain | en_camino | Entra en un bloque | Depósito en camino, no disponible | Nada. Vive en Depósitos |
+| On-chain | en_revision | Llegó a las confirmaciones pero el KYT de origen dio alerta | Depósito retenido en revisión | `activo:custodia:{red}:depositos` (o `:cuarentena`) a `control:retenido_aml`: cuadra con la cadena, pero no acredita al usuario y **nunca se barre a hot o warm** |
 | On-chain | acreditado | Llega a las confirmaciones o la finalidad de su red y el KYT da limpio | Saldo disponible | `activo:custodia:{red}:depositos` a `users:{usuario}:{moneda}`, confirmado |
-| On-chain | anulado | Reorg antes de las confirmaciones | Desaparece de "en camino" | Nada: el ledger nunca lo anotó |
+| On-chain | descartado | Reorg antes de las confirmaciones | Desaparece de "en camino" | Nada: el ledger nunca lo anotó |
 | On-chain | conciliado | Cruce contra la cadena | Sin cambios | Nada |
 
 **Confirmaciones por red.** Hoy Pampa acredita con 1 confirmación en todas las redes. Polygon PoS sufrió un reorg de 157 bloques en febrero de 2023 ([Protos](https://protos.com/polygon-hit-by-157-block-reorg-despite-hard-fork-to-reduce-reorgs)): usar un conteo bajo fijo, como 50 bloques, deja expuesto al riesgo de reorg profundo si un atacante parte un monto grande en varios depósitos por debajo del corte.
@@ -230,7 +230,7 @@ Al pedir el retiro, el monto deja de estar disponible de inmediato. Antes de lla
 | pedido | El usuario pide el retiro (clave única) | Retiro en proceso | Nada |
 | retenido | Pedido válido | Baja el disponible | Hold `activo` sobre `users:{usuario}:{moneda}` |
 | aprobado | Pasa el motor de controles (límites, fraude, KYT, AML). Monto alto: doble aprobación | Retiro en proceso | El hold pasa a `en_envio` antes de llamar al PSP o al MPC |
-| en tránsito | Fiat: el PSP acepta. On-chain: el MPC firma y transmite | Retiro enviado | El hold se captura a tránsito |
+| en_transito | Fiat: el PSP acepta. On-chain: el MPC firma y transmite | Retiro enviado | El hold se captura a tránsito |
 | transmitido e incluido (on-chain) | Transmisión y entrada en un bloque | Retiro enviado | Nada |
 | desconocido | Timeout del PSP o del nodo | Retiro en proceso | Nada. El hold sigue `en_envio` y no vence. Se consulta por clave (1.4) |
 | rechazado | Los controles, el PSP o la política del MPC rechazan antes de salir | Rechazado; el disponible vuelve | Se libera el hold. Si ya había salido: reversa con `revierte_id` |

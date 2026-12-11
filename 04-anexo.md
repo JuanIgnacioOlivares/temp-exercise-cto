@@ -672,7 +672,7 @@ Ejercicio conceptual para ordenar prioridades y dimensionar esfuerzo, no un pres
 | 7 | EKS, RDS Multi-AZ (+ réplica dedicada y extracción lógica), nodos, on-call, observabilidad y carga E2E | Platform | 4–5 | Infra incremental (EKS + RDS Multi-AZ + réplica + nodos): \~80k–140k; observabilidad/on-call: \~35k–70k |
 | 8 | Lanzamiento Colombia (Q3) y Chile (Q4) | App & Growth, Risk & Trust, Money Core (conectores) | 6–7 (M5–M12) | KYC: USD 1,35–1,85 por verificación |
 | 9 | Extracción de servicios en EKS (Q2, Q3 y Q4) | Money Core, Chain & Markets, Risk & Trust | 4 (escalonado) | — |
-| 10 | Motor de Recruiting (recruiters internos y hunting de los EMs, Q1–Q3) | RR.HH. + Liderazgo Eng | — | Sin fees de agencia: los recruiters internos van en el headcount de RR.HH. |
+| 10 | Motor de Recruiting (foco de la gente de Talent en el plan de hiring y hunting de los EMs, Q1–Q3) | RR.HH. + Liderazgo Eng | — | Sin fees de agencia: se usa la gente de Talent que ya está en el headcount de RR.HH. |
 
 ## Supuestos
 
@@ -683,3 +683,4 @@ Ejercicio conceptual para ordenar prioridades y dimensionar esfuerzo, no un pres
 5. El monolito actual firma retiros on-chain usando AWS KMS y transmite al nodo.
 6. Las reglas AML actuales corren una vez al día sobre la réplica de lectura de Postgres.
 7. Los costos de proveedores del OP1 son rangos públicos de referencia sujetos a cotización formal. Los FTE por iniciativa indican asignación pico sobre la organización objetivo de 46 personas.
+8. Pampa ya tiene una cuenta root de emergencia (break-glass) de AWS, con MFA físico en manos de CEO y CTO y separada de los accesos operativos de los ingenieros. La respuesta al SEV1 (2.4) la usa para deshabilitar las claves KMS y revocar roles IAM.
